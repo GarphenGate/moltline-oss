@@ -1,6 +1,6 @@
 # Security scanning → SARIF (public repo: uploads straight to the Security tab).
 #
-# This repo is skill content (Markdown), not code, so there is no CodeQL job —
+# This repo is skill content (Markdown), not code, so there is no CodeQL job:
 # CodeQL has no supported language to analyse here. Trivy's filesystem scan
 # still earns its place: it runs the secret scanner across every file, so a
 # credential accidentally pasted into a SKILL.md is caught. If code is added
@@ -37,7 +37,7 @@ jobs:
           severity: CRITICAL,HIGH,MEDIUM
           ignore-unfixed: true
       - name: Upload Trivy SARIF to code scanning
-        uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
+        uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
         with:
           sarif_file: trivy-fs.sarif
           category: trivy-fs
